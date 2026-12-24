@@ -12,11 +12,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        // Data referensi bab (Bab 1 - Bab 5)
+        $this->call(BabSeeder::class);
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // Akun login: mahasiswa, dosen, admin (lihat DummyUsersSeeder)
+        $this->call(DummyUsersSeeder::class);
+
+        // Data dosen
+        $this->call(DosenSeeder::class);
     }
 }

@@ -7,6 +7,7 @@ use App\Models\Mahasiswa;
 use App\Models\Skripsi;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Intervention\Image\Facades\Image;
@@ -16,7 +17,10 @@ class RegistrasiController extends Controller
 {
     public function registrasi()
     {
-        return view('mahasiswa.registrasi.data-diri');
+        return view('mahasiswa.registrasi.data-diri', [
+            'user' => Auth::user(),
+            'dosens' => Dosen::orderBy('nama')->get(),
+        ]);
     } 
 
     public function simpan(Request $request)

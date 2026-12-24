@@ -1,9 +1,16 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 
+/**
+ * Migrasi ini sebelumnya mengubah kolom `semester` menjadi varchar(50)
+ * menggunakan $table->string('semester', 50)->change(), yang membutuhkan
+ * paket doctrine/dbal.
+ *
+ * Kolom `semester` sudah dibuat sebagai string (varchar 255) pada
+ * create_mahasiswas_table, sehingga perubahan ini tidak lagi diperlukan.
+ * Dibuat no-op agar `php artisan migrate` bisa berjalan tanpa doctrine/dbal.
+ */
 class ChangeSemesterColumnTypeInMahasiswasTable extends Migration
 {
     /**
@@ -13,10 +20,7 @@ class ChangeSemesterColumnTypeInMahasiswasTable extends Migration
      */
     public function up(): void
     {
-        Schema::table('mahasiswas', function (Blueprint $table) {
-            // Mengubah kolom 'semester' menjadi varchar dengan panjang 50
-            $table->string('semester', 50)->change(); // Ubah 50 sesuai dengan panjang yang diinginkan
-        });
+        // No-op: kolom `semester` sudah string sejak migrasi create_mahasiswas_table.
     }
 
     /**
@@ -26,10 +30,7 @@ class ChangeSemesterColumnTypeInMahasiswasTable extends Migration
      */
     public function down(): void
     {
-        Schema::table('mahasiswas', function (Blueprint $table) {
-            // Mengembalikan kolom 'semester' ke tipe sebelumnya, jika sebelumnya adalah 'string' tanpa panjang
-            $table->string('semester')->change(); // Ubah sesuai dengan tipe sebelumnya jika perlu
-        });
+        // No-op.
     }
 }
 

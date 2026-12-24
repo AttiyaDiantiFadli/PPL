@@ -18,6 +18,12 @@ class BimbinganMahasiswaController extends Controller
         $user = Auth::user();
         $mahasiswa = $user->mahasiswa;
 
+        // Mahasiswa belum mengisi data diri -> arahkan ke form registrasi
+        if (! $mahasiswa) {
+            return redirect()->route('data-diri')
+                ->with('info', 'Silakan lengkapi data diri terlebih dahulu.');
+        }
+
         // Ambil bimbingan terbaru
         //  $bimbingans = $mahasiswa->bimbingans()->orderBy('created_at', 'desc')->get();
         $bimbingans = $mahasiswa->bimbingans()->with('komentarRevisis', 'bab', 'dosen')->orderBy('created_at', 'desc')->get();

@@ -13,9 +13,16 @@ class SkripsiMahasiswaController extends Controller
     {
         $user = Auth::user();
         $mahasiswa = $user->mahasiswa;
+
+        // Mahasiswa belum mengisi data diri -> arahkan ke form registrasi
+        if (! $mahasiswa) {
+            return redirect()->route('data-diri')
+                ->with('info', 'Silakan lengkapi data diri terlebih dahulu.');
+        }
+
         $skripsi = $mahasiswa->skripsi;
 
-        $dosen1 = $skripsi->dosen1;
+        $dosen1 = $skripsi ? $skripsi->dosen1 : null;
        
 
         $babs = Bab::all();
